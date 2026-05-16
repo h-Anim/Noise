@@ -337,16 +337,24 @@ var OCTAVES = 8;
         
         WhiteNoiseTexture();
 
-            var x = center.x + 0 * Math.cos(0);
-    var z = center.z + 0 * Math.sin(0);
+        var x = center.x + 0 * Math.cos(0);
+        var z = center.z + 0 * Math.sin(0);
 
-    camera.position.set(x, N, z);
+        camera.position.set(x, N, z);
+        camera.lookAt(center);
+
         createPlane();
     });
 
     gui.add(settings, 'TerrainMaxHeight', 8, 128, 1).onChange(value => {
         TERRAIN_MAX_HEIGHT = value;
         createPlane(data, colorTexture);
+
+        var x = center.x + radius * Math.cos(0);
+        var z = center.z + radius * Math.sin(0);
+
+        camera.position.set(x, N/2, z);
+        camera.lookAt(center);
     });
 
     gui.add(settings, 'GridSize', 4, 32, 2).onChange(value => {
@@ -360,7 +368,13 @@ var OCTAVES = 8;
     } );
 
     const button0 = {        
-        WhiteNoise: function() { WhiteNoiseTexture(); createPlane(null);}
+        WhiteNoise: function() 
+        { 
+            if (colorTexture != null) colorTexture.dispose(); 
+            colorTexture = null; 
+            WhiteNoiseTexture(); 
+            createPlane(null);
+        }
     };
     
     gui.add( button0, 'WhiteNoise' ); // Button
@@ -369,13 +383,25 @@ var OCTAVES = 8;
     const folder1 = gui.addFolder( 'ValueNoise' );
 
     const button2 = {        
-        ValueNoise: function() { colorTexture = null; ValueNoiseTexture(); createPlane(null); }
+        ValueNoise: function() 
+        { 
+            if (colorTexture != null) colorTexture.dispose(); 
+            colorTexture = null; 
+            ValueNoiseTexture(); 
+            createPlane(null); 
+        }
     };
     
     folder1.add( button2, 'ValueNoise' ); // Button
 
     const button3 = {        
-        ValueNoiseFade: function() { colorTexture = null; ValueNoiseTexture(true); createPlane(null); }
+        ValueNoiseFade: function() 
+        { 
+            if (colorTexture != null) colorTexture.dispose(); 
+            colorTexture = null; 
+            ValueNoiseTexture(true); 
+            createPlane(null); 
+        }
     };
     
     folder1.add( button3, 'ValueNoiseFade' ); // Button
